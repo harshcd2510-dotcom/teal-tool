@@ -1,5 +1,5 @@
 /**
- * Avatar Teal — Teal Tool shark (same body as Channel Doctor) in its
+ * Avatar Teal — Teal Tool mascot (same body as Channel Doctor) in its
  * identity role: a coral beret and a spark of style.
  */
 export function AvatarTeal({

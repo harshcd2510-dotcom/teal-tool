@@ -1,5 +1,5 @@
 /**
- * Channel Doctor — Teal Tool shark (same body as TealMark) in its
+ * Channel Doctor — Teal Tool mascot in its
  * diagnostic role: head mirror and stethoscope.
  */
 export function ChannelDoctor({
