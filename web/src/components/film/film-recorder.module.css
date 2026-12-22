@@ -1,0 +1,133 @@
+/* Film Mode recording. Lives beside the prompter (always dark), so it uses the
+   prompter's own palette rather than the app theme tokens. */
+
+.controls { display: flex; align-items: center; gap: 8px; }
+
+.camToggle {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+  border-radius: 10px; font-size: 13px; font-weight: 700; color: #B2BAC6;
+  transition: background 150ms, color 150ms;
+}
+.camToggle:hover:not(:disabled), .camToggle[aria-pressed="true"] { background: #FFFFFF14; color: #FFFFFF; }
+.camToggle:disabled { opacity: .45; cursor: default; }
+
+.rec {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
+  border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF;
+  background: #FFFFFF14; box-shadow: inset 0 0 0 1px #FF4D5A66;
+  font-variant-numeric: tabular-nums; transition: background 150ms;
+}
+.rec:hover { background: #FF4D5A26; }
+.recLive { background: #FF4D5A; box-shadow: none; }
+.recLive:hover { background: #FF6470; }
+.recDot { width: 14px; height: 14px; border-radius: 50%; background: #FF4D5A; box-shadow: 0 0 0 3px #FF4D5A33; }
+.recStop { width: 11px; height: 11px; border-radius: 3px; background: currentColor; }
+
+.takes { position: relative; }
+.takesButton {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+  border-radius: 10px; font-size: 13px; font-weight: 600; color: #B2BAC6;
+}
+.takesButton:hover, .takesButton[aria-expanded="true"] { background: #FFFFFF14; color: #FFFFFF; }
+.takesButton b { color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.unsavedDot { width: 6px; height: 6px; border-radius: 50%; background: #FFB547; }
+.takesMenu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 5; width: 280px; padding: 6px;
+  border-radius: 14px; background: #15181D; border: 1px solid #FFFFFF1A; box-shadow: 0 18px 40px #00000080;
+}
+.takeRow { display: flex; align-items: center; gap: 2px; border-radius: 10px; }
+.takeRow:hover { background: #FFFFFF0A; }
+.takeOpen { flex: 1; display: grid; justify-items: start; gap: 1px; padding: 8px 10px; text-align: left; }
+.takeOpen span { font-size: 14px; font-weight: 600; color: #EEF4F5; }
+.takeOpen small { font-size: 12px; color: #7D8797; font-variant-numeric: tabular-nums; }
+.takesNote { margin: 4px 10px 6px; font-size: 12px; color: #6F7988; }
+
+.iconButton {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #B2BAC6;
+  transition: background 150ms, color 150ms;
+}
+.iconButton:hover:not(:disabled), .iconButton[aria-pressed="true"] { background: #FFFFFF1A; color: #FFFFFF; }
+.iconButton:disabled { opacity: .35; cursor: default; }
+
+/* Camera card */
+.card {
+  position: fixed; z-index: 3; width: min(256px, 38vw); border-radius: 16px; overflow: hidden;
+  background: #0B0D10; border: 1px solid #FFFFFF1F; box-shadow: 0 20px 50px #00000073;
+  transition: box-shadow 200ms, border-color 200ms;
+}
+.cardTop { top: 72px; left: 50%; transform: translateX(-50%); }
+.cardCorner { right: 20px; bottom: 72px; }
+.cardLive { border-color: #FF4D5A; box-shadow: 0 0 0 3px #FF4D5A40, 0 20px 50px #00000073; }
+.frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.preview { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.frameNote {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px;
+  padding: 16px; text-align: center; font-size: 12px; line-height: 1.4; color: #B2BAC6; background: #0B0D10;
+}
+.frameNote p { margin: 0; }
+.retry { height: 30px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #FFFFFF1A; color: #FFFFFF; }
+.retry:hover { background: #FFFFFF26; }
+.recBadge {
+  position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 8px; border-radius: 999px; background: #000000A6; color: #FFFFFF;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums;
+}
+.recBadge i { width: 7px; height: 7px; border-radius: 50%; background: #FF4D5A; animation: blink 1.2s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+.tools {
+  position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 2px; padding: 18px 6px 6px 12px;
+  background: linear-gradient(transparent, #000000B3); transition: opacity 250ms;
+}
+
+:global(.prompter.is-idle) .tools { opacity: 0; }
+.meter { flex: 1; height: 4px; margin-right: 8px; border-radius: 999px; background: #FFFFFF26; overflow: hidden; }
+.meter span { display: block; height: 100%; background: #3DDC97; transform: scaleX(0); transform-origin: left; transition: transform 80ms linear; }
+
+.devices { display: grid; gap: 8px; padding: 10px 12px 12px; }
+.devices label { display: grid; gap: 4px; font-size: 11px; font-weight: 600; color: #7D8797; }
+.devices select {
+  width: 100%; height: 32px; padding: 0 8px; border-radius: 8px; font-size: 13px;
+  color: #EEF4F5; background: #FFFFFF0F; border: 1px solid #FFFFFF1A;
+}
+.devices option { color: #0B0D10; }
+
+/* 3 · 2 · 1 */
+.countdown {
+  position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: #070B0C99; backdrop-filter: blur(3px); color: #FFFFFF; pointer-events: none;
+}
+.countdown span { font-family: var(--font-display); font-size: 140px; font-weight: 700; line-height: 1; animation: pop 1s ease-out; }
+.countdown small { font-size: 14px; color: #B2BAC6; }
+@keyframes pop { from { transform: scale(1.35); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); } }
+
+/* Review */
+.scrim { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 24px; background: #000000B3; backdrop-filter: blur(4px); }
+.review {
+  width: min(880px, 100%); max-height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  border-radius: 20px; overflow: hidden; background: #111418; border: 1px solid #FFFFFF1A; color: #EEF4F5;
+  box-shadow: 0 30px 80px #00000099;
+}
+.reviewHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 12px 20px; }
+.reviewHead h2 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.reviewHead p { margin: 2px 0 0; font-size: 13px; color: #7D8797; font-variant-numeric: tabular-nums; }
+.playback { width: 100%; max-height: 62vh; background: #000; }
+.reviewFoot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 16px; }
+.reviewFoot .ghost:first-child { margin-right: auto; }
+.ghost, .primary { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: background 150ms; }
+.ghost { color: #D3D9E1; background: #FFFFFF0F; }
+.ghost:hover { background: #FFFFFF1F; }
+.primary { color: #0B1919; background: #2BB5A6; }
+.primary:hover { background: #5AF7EB; }
+
+@media (max-width: 900px) {
+  .camToggle span { display: none; }
+  .card { width: min(200px, 46vw); }
+  .cardTop { top: auto; left: auto; right: 16px; bottom: 64px; transform: none; }
+  .reviewFoot button { flex: 1; }
+  .reviewFoot .primary { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown span, .recBadge i { animation: none; }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "teal-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --experimental-loader ./scripts/server-only-loader.js --experimental-strip-types --experimental-test-module-mocks --import ./src/test/register-loader.ts --test-force-exit --test-concurrency=1 --test 'src/**/*.test.ts' 'public/**/*.test.mjs'",
+    "lint": "eslint",
+    "db:migrate": "node --experimental-strip-types scripts/db-migrate.ts",
+    "db:check": "node --experimental-strip-types scripts/check-migrations.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio",
+    "eval:pipeline": "node --env-file-if-exists=.env.local --experimental-loader ./scripts/server-only-loader.js --experimental-strip-types --import ./scripts/register-script-loader.ts scripts/pipeline-eval.ts",
+    "sample": "node --experimental-strip-types scripts/load-sample.ts"
+  },
+  "dependencies": {
+    "@auth/drizzle-adapter": "^1.11.3",
+    "@aws-sdk/client-s3": "^3.1111.0",
+    "@aws-sdk/s3-request-presigner": "^3.1111.0",
+    "drizzle-orm": "^0.45.2",
+    "inngest": "^4.18.1",
+    "next": "16.3.1",
+    "next-auth": "^5.0.0-beta.32",
+    "postgres": "^3.4.9",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.3",
+    "unpdf": "^1.8.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "license": "MIT"
+}
